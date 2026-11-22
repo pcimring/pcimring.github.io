@@ -138,7 +138,7 @@ test("AI Engineering comes first, with one live card per project", () => {
 
   const cards = [...section.querySelectorAll(".card")];
   const titles = cards.map((c) => c.querySelector(".card-title").textContent.trim());
-  assert.deepEqual(titles, ["Feature-Request Scoring", "AI Payment Scheduling", "Hebrew Invoice Intake"]);
+  assert.deepEqual(titles, ["Feature-Request Scoring", "Support Investigation Agent", "AI Payment Scheduling", "Hebrew Invoice Intake"]);
   cards.forEach((card) => {
     assert.equal(card.querySelector(".card-status").textContent.trim(), "Live");
     card.querySelectorAll("a.card-link").forEach((a) => {
@@ -152,8 +152,10 @@ test("AI Engineering comes first, with one live card per project", () => {
     [...cards[0].querySelectorAll("a.card-link")].map((a) => a.getAttribute("href")),
     ["https://feature-request-scoring.vercel.app", "https://github.com/pcimring/feature-request-scoring"]
   );
-  assert.deepEqual(linkLabels(cards[1]), ["View demo", "View source"]);
-  assert.deepEqual(linkLabels(cards[2]), ["View demo"]);
+  assert.deepEqual(linkLabels(cards[1]), ["View demo"]);
+  assert.equal(cards[1].querySelector("a.card-link").getAttribute("href"), "https://sherlog-demo.vercel.app");
+  assert.deepEqual(linkLabels(cards[2]), ["View demo", "View source"]);
+  assert.deepEqual(linkLabels(cards[3]), ["View demo"]);
 });
 
 test("the nav offers a route to the contact section from any scroll position", () => {
