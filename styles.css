@@ -145,6 +145,7 @@ body {
 
 .yaml-str {
   color: #fff;
+  white-space: nowrap;
 }
 
 .hero-body {
